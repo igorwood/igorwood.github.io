@@ -1,12 +1,12 @@
 ---
-import { NAV_LINKS, SITE_TITLE } from '../consts';
+import { LOGO_SRC, NAV_LINKS, SITE_TITLE } from '../consts';
 const path = Astro.url.pathname;
 ---
 
 <header class="site-header">
 	<div class="container header-inner">
 		<a class="brand" href="/">
-			<img src="/logo.svg" alt="" width="26" height="26" />
+			<img src={LOGO_SRC} alt="" width="26" height="26" />
 			<span>{SITE_TITLE}</span>
 		</a>
 		<nav class="nav">

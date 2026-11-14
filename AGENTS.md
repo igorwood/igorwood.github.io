@@ -24,6 +24,7 @@
 - 字体只允许两套：`--font-sans`（正文）与 `--font-mono`（日期、标签、编号、页脚）。不要引入 Web Font。
 - 正文栏宽固定 `--max-width: 720px`；列表沿用「96px 等宽日期 + 内容」的栅格。
 - 标志 `public/logo.svg` 是单一 SVG（512 画布、圆角 116），页头以 26px 引用；改动后要检查 24px 下是否还认得出。
+- **换标志必须同时改版本号**：`src/consts.ts` 里的 `LOGO_SRC` / `APP_ICON` 带 `?v=N`。GitHub Pages 给静态资源 10 分钟缓存，不改版本号的话，浏览器和 CDN 会继续显示旧图。
 
 ## 重新生成品牌图片
 
