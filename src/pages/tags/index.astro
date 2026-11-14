@@ -6,12 +6,18 @@ const tags = collectTags(await getSortedPosts());
 ---
 
 <Base title="标签" description="按标签浏览文章">
-	<h1 style="font-size:1.6rem;margin-bottom:32px">标签</h1>
-	{tags.length === 0 && <p class="post-meta">还没有任何标签。</p>}
-	<ul class="tag-list">
+	<section class="hero" style="padding-bottom:32px">
+		<p class="eyebrow">Index</p>
+		<h1 style="font-size:clamp(1.7rem,4vw,2.2rem)">标签</h1>
+		<p class="hero-lede">{tags.length} 个标签，按文章数排序。</p>
+	</section>
+
+	<ul class="tag-row" style="margin-top:0">
 		{tags.map(({ tag, count }) => (
 			<li>
-				<a class="tag" href={`/tags/${encodeURIComponent(tag)}/`}>#{tag} <span style="opacity:.55">{count}</span></a>
+				<a class="tag" href={`/tags/${encodeURIComponent(tag)}/`}>
+					#{tag}<span style="opacity:.5;margin-left:6px">{count}</span>
+				</a>
 			</li>
 		))}
 	</ul>

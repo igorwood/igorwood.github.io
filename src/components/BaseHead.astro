@@ -1,5 +1,5 @@
 ---
-import { SITE_DESCRIPTION, SITE_LANG, SITE_TITLE } from '../consts';
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_LANG, SITE_TITLE } from '../consts';
 
 interface Props {
 	title: string;
@@ -10,6 +10,7 @@ const { title, description = SITE_DESCRIPTION } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pageTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
+const ogImage = new URL('/og.png', Astro.site);
 ---
 
 <meta charset="utf-8" />
@@ -18,21 +19,25 @@ const pageTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
+<meta name="author" content={SITE_AUTHOR} />
 
 <link rel="canonical" href={canonical} />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<link rel="apple-touch-icon" href="/icon-512.png" />
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a0b14" media="(prefers-color-scheme: dark)" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content={canonical} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
 <meta property="og:locale" content="zh_CN" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
 
 <!-- 在渲染前确定主题，避免暗色模式闪白 -->
 <script is:inline>

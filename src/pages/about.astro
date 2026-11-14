@@ -3,9 +3,13 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="关于" description="关于这个博客和它的作者">
-	<article class="prose">
-		<h1 style="font-size:1.8rem">关于</h1>
+	<section class="hero" style="padding-bottom:32px">
+		<p class="eyebrow">About</p>
+		<h1 style="font-size:clamp(1.7rem,4vw,2.2rem)">关于</h1>
+		<p class="hero-lede">一个 INTJ 的写作角落——偏好结构、长期和把话说清楚。</p>
+	</section>
 
+	<article class="prose">
 		<p>
 			我是 Igor Wood。这里是我的个人博客，用来存放技术笔记、项目复盘，以及一些还没想清楚的想法。
 		</p>
@@ -17,14 +21,12 @@ import Base from '../layouts/Base.astro';
 		<h2>关于本站</h2>
 		<ul>
 			<li>基于 <a href="https://astro.build" rel="noopener">Astro</a> 构建，纯静态输出，没有后端和数据库。</li>
-			<li>托管在 <a href="https://pages.github.com" rel="noopener">GitHub Pages</a>，源码在 GitHub 上公开。</li>
+			<li>托管在 <a href="https://pages.github.com" rel="noopener">GitHub Pages</a>，源码公开在 <a href="https://github.com/igorwood/igorwood.github.io" rel="noopener">GitHub</a>。</li>
 			<li>不投放广告，不接入第三方追踪脚本。</li>
 			<li>订阅：<a href="/rss.xml">RSS</a></li>
 		</ul>
 
 		<h2>联系</h2>
-		<p>
-			想聊点什么，欢迎在 <a href="https://github.com/igorwood" rel="noopener">GitHub</a> 上找我。
-		</p>
+		<p>想聊点什么，欢迎在 <a href="https://github.com/igorwood" rel="noopener">GitHub</a> 上找我。</p>
 	</article>
 </Base>

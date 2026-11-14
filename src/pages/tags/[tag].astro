@@ -16,15 +16,21 @@ const { tag, posts } = Astro.props;
 ---
 
 <Base title={`#${tag}`} description={`标签 #${tag} 下的全部文章`}>
-	<h1 style="font-size:1.6rem;margin-bottom:8px">#{tag}</h1>
-	<p class="post-meta" style="margin-bottom:32px">{posts.length} 篇文章 · <a href="/tags/">全部标签</a></p>
+	<section class="hero" style="padding-bottom:24px">
+		<p class="eyebrow">Tag</p>
+		<h1 style="font-size:clamp(1.7rem,4vw,2.2rem)">#{tag}</h1>
+		<p class="hero-lede">
+			{posts.length} 篇文章 · <a href="/tags/">全部标签</a>
+		</p>
+	</section>
 
 	<ul class="post-list">
 		{posts.map((post) => (
-			<li class="post-item">
-				<h3><a href={postUrl(post)}>{post.data.title}</a></h3>
-				<div class="post-meta">
-					<FormattedDate date={post.data.pubDate} />
+			<li class="post-row">
+				<FormattedDate date={post.data.pubDate} />
+				<div>
+					<h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+					<p>{post.data.description}</p>
 				</div>
 			</li>
 		))}

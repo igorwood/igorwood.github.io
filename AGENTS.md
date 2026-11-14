@@ -17,6 +17,27 @@
 - 代码块必须标注语言；命令与路径用行内代码。
 - 一篇文章只讲一件事，标题不加书名号和 emoji。
 
+## 视觉规范
+
+- 颜色只用 `src/styles/global.css` 里的 CSS 变量（`--bg` `--fg` `--accent` `--accent-2` `--border` `--mark`），不要在组件里写死色值。
+- 主色是紫罗兰（`--accent`），青绿（`--accent-2`）只做点缀，暖黄（`--mark`）仅用于标志里的喙。
+- 字体只允许两套：`--font-sans`（正文）与 `--font-mono`（日期、标签、编号、页脚）。不要引入 Web Font。
+- 正文栏宽固定 `--max-width: 720px`；列表沿用「96px 等宽日期 + 内容」的栅格。
+- 标志 `public/logo.svg` 是单一 SVG（512 画布、圆角 116），页头以 26px 引用；改动后要检查 24px 下是否还认得出。
+
+## 重新生成品牌图片
+
+`og.png`（1200×630）和 `icon-512.png`（512×512，透明底）都是用无头 Chrome 截图生成的：
+
+```bash
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars --no-sandbox \
+  --user-data-dir=/tmp/chrome-prof --window-size=1200,630 --force-device-scale-factor=1 \
+  --screenshot=public/og.png "file://$PWD/design/og.html"
+```
+
+图标额外加 `--default-background-color=00000000` 保留透明通道。对应的 HTML 版式在仓库历史里，按上面的色彩变量重画即可。
+
 ## 新增文章
 
 1. 在 `src/content/posts/` 新建 `kebab-case.md`，文件名即 URL。

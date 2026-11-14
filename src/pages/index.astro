@@ -9,32 +9,47 @@ const recent = posts.slice(0, POSTS_PER_PAGE);
 ---
 
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<section class="intro">
-		<h1>Hi，我是 Igor Wood</h1>
-		<p>
-			这里记录我的技术笔记、项目复盘和一些零散的想法。写下来是为了想清楚，
-			顺便希望它也对你有用。
+	<section class="hero">
+		<p class="eyebrow">INTJ-A · 独立构建者</p>
+		<h1>把复杂的事想清楚，<br />再<span class="accent">写下来</span>。</h1>
+		<p class="hero-lede">
+			我是 Igor Wood。这里存放技术笔记、项目复盘和一些零散的想法。
+			写下来是为了逼自己想明白——顺便希望它也对你有用。
 		</p>
+		<div class="hero-meta">
+			<span class="chip chip-accent">INTJ-A</span>
+			<span class="chip">技术 · 复盘 · 随笔</span>
+			<a class="chip" href="/rss.xml">RSS 订阅</a>
+			<a class="chip" href="https://github.com/igorwood" rel="noopener">GitHub</a>
+		</div>
 	</section>
 
-	<h2 class="section-title">最新文章</h2>
-	{recent.length === 0 ? (
-		<p class="post-meta">还没有文章，写第一篇吧。</p>
-	) : (
-		<ul class="post-list">
-			{recent.map((post) => (
-				<li class="post-item">
-					<h3><a href={postUrl(post)}>{post.data.title}</a></h3>
-					<p>{post.data.description}</p>
-					<div class="post-meta">
+	<section class="section">
+		<h2 class="section-label">最新文章</h2>
+		{recent.length === 0 ? (
+			<p class="post-row">还没有文章，写第一篇吧。</p>
+		) : (
+			<ul class="post-list">
+				{recent.map((post) => (
+					<li class="post-row">
 						<FormattedDate date={post.data.pubDate} />
-					</div>
-				</li>
-			))}
-		</ul>
-	)}
-
-	{posts.length > POSTS_PER_PAGE && (
-		<a class="more" href="/posts/">查看全部 {posts.length} 篇文章 →</a>
-	)}
+						<div>
+							<h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+							<p>{post.data.description}</p>
+							{post.data.tags.length > 0 && (
+								<div class="row-tags">
+									{post.data.tags.map((tag) => (
+										<a href={`/tags/${encodeURIComponent(tag)}/`}>#{tag}</a>
+									))}
+								</div>
+							)}
+						</div>
+					</li>
+				))}
+			</ul>
+		)}
+		{posts.length > POSTS_PER_PAGE && (
+			<a class="more" href="/posts/">全部 {posts.length} 篇文章 →</a>
+		)}
+	</section>
 </Base>
