@@ -1,0 +1,40 @@
+---
+import FormattedDate from '../components/FormattedDate.astro';
+import Base from '../layouts/Base.astro';
+import { POSTS_PER_PAGE, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getSortedPosts, postUrl } from '../utils/posts';
+
+const posts = await getSortedPosts();
+const recent = posts.slice(0, POSTS_PER_PAGE);
+---
+
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="intro">
+		<h1>Hi，我是 Igor Wood</h1>
+		<p>
+			这里记录我的技术笔记、项目复盘和一些零散的想法。写下来是为了想清楚，
+			顺便希望它也对你有用。
+		</p>
+	</section>
+
+	<h2 class="section-title">最新文章</h2>
+	{recent.length === 0 ? (
+		<p class="post-meta">还没有文章，写第一篇吧。</p>
+	) : (
+		<ul class="post-list">
+			{recent.map((post) => (
+				<li class="post-item">
+					<h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+					<p>{post.data.description}</p>
+					<div class="post-meta">
+						<FormattedDate date={post.data.pubDate} />
+					</div>
+				</li>
+			))}
+		</ul>
+	)}
+
+	{posts.length > POSTS_PER_PAGE && (
+		<a class="more" href="/posts/">查看全部 {posts.length} 篇文章 →</a>
+	)}
+</Base>

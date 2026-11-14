@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { collectTags, getSortedPosts } from '../../utils/posts';
+
+const tags = collectTags(await getSortedPosts());
+---
+
+<Base title="标签" description="按标签浏览文章">
+	<h1 style="font-size:1.6rem;margin-bottom:32px">标签</h1>
+	{tags.length === 0 && <p class="post-meta">还没有任何标签。</p>}
+	<ul class="tag-list">
+		{tags.map(({ tag, count }) => (
+			<li>
+				<a class="tag" href={`/tags/${encodeURIComponent(tag)}/`}>#{tag} <span style="opacity:.55">{count}</span></a>
+			</li>
+		))}
+	</ul>
+</Base>

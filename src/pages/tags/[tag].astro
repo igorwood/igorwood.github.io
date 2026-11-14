@@ -1,0 +1,32 @@
+---
+import FormattedDate from '../../components/FormattedDate.astro';
+import Base from '../../layouts/Base.astro';
+import { getSortedPosts, postUrl } from '../../utils/posts';
+
+export async function getStaticPaths() {
+	const posts = await getSortedPosts();
+	const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+	return tags.map((tag) => ({
+		params: { tag },
+		props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+	}));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Base title={`#${tag}`} description={`标签 #${tag} 下的全部文章`}>
+	<h1 style="font-size:1.6rem;margin-bottom:8px">#{tag}</h1>
+	<p class="post-meta" style="margin-bottom:32px">{posts.length} 篇文章 · <a href="/tags/">全部标签</a></p>
+
+	<ul class="post-list">
+		{posts.map((post) => (
+			<li class="post-item">
+				<h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+				<div class="post-meta">
+					<FormattedDate date={post.data.pubDate} />
+				</div>
+			</li>
+		))}
+	</ul>
+</Base>

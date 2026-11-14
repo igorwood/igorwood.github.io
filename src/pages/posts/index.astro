@@ -1,0 +1,43 @@
+---
+import FormattedDate from '../../components/FormattedDate.astro';
+import Base from '../../layouts/Base.astro';
+import { getSortedPosts, postUrl } from '../../utils/posts';
+
+const posts = await getSortedPosts();
+
+// 按年份分组
+const byYear = posts.reduce<Record<string, typeof posts>>((acc, post) => {
+	const year = String(post.data.pubDate.getFullYear());
+	(acc[year] ??= []).push(post);
+	return acc;
+}, {});
+const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
+---
+
+<Base title="全部文章" description="按时间排列的全部文章存档">
+	<h1 style="font-size:1.6rem;margin-bottom:32px">全部文章</h1>
+
+	{years.map((year) => (
+		<section>
+			<h2 class="section-title">{year}</h2>
+			<ul class="post-list">
+				{byYear[year].map((post) => (
+					<li class="post-item">
+						<h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+						<div class="post-meta">
+							<FormattedDate date={post.data.pubDate} />
+							{post.data.tags.length > 0 && (
+								<>
+									<span class="dot">·</span>
+									<span>{post.data.tags.map((t) => `#${t}`).join(' ')}</span>
+								</>
+							)}
+						</div>
+					</li>
+				))}
+			</ul>
+		</section>
+	))}
+
+	{posts.length === 0 && <p class="post-meta">还没有文章。</p>}
+</Base>
