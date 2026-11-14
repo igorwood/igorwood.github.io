@@ -501,6 +501,14 @@ h4 {
 	border: 1px solid var(--border);
 }
 
+/* 宽屏下让图片适度溢出正文栏，截图里的细节才看得清 */
+@media (min-width: 1000px) {
+	.prose p:has(> img) {
+		margin-left: -96px;
+		margin-right: -96px;
+	}
+}
+
 .prose a {
 	text-decoration: underline;
 	text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
