@@ -20,7 +20,7 @@
 ## 视觉规范
 
 - 颜色只用 `src/styles/global.css` 里的 CSS 变量（`--bg` `--fg` `--accent` `--accent-2` `--border` `--mark`），不要在组件里写死色值。
-- 主色是紫罗兰（`--accent`），青绿（`--accent-2`）只做点缀，暖黄（`--mark`）仅用于标志里的喙。
+- 主色是紫罗兰（`--accent`），青绿（`--accent-2`）只做点缀。暖黄（`--mark`）是保留的强调色，标志的暖棕不取自这里。
 - 字体只允许两套：`--font-sans`（正文）与 `--font-mono`（日期、标签、编号、页脚）。不要引入 Web Font。
 - 正文栏宽固定 `--max-width: 720px`；列表沿用「96px 等宽日期 + 内容」的栅格。
 - 标志 `public/logo.svg` 是单一 SVG（512 画布、圆角 116），页头以 26px 引用；改动后要检查 24px 下是否还认得出。
