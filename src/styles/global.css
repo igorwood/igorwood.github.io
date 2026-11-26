@@ -460,9 +460,39 @@ h4 {
 	background: linear-gradient(180deg, var(--accent), var(--accent-2));
 }
 
+/* h3 当作"小节标签"用：等宽小字 + 细线，和章节标题拉开层级 */
 .prose h3 {
-	font-size: 1.1rem;
-	margin: 1.9em 0 0.6em;
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 500;
+	letter-spacing: 0.16em;
+	color: var(--fg-muted);
+	margin: 2.6em 0 1em;
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--border);
+}
+
+.prose h4 {
+	font-size: 1.08rem;
+	font-weight: 650;
+	margin: 2.1em 0 0.55em;
+	padding-left: 12px;
+	border-left: 3px solid color-mix(in srgb, var(--accent-2) 65%, transparent);
+	letter-spacing: -0.01em;
+	line-height: 1.45;
+	color: var(--fg);
+}
+
+/* GFM 任务清单：去掉圆点，保留复选框 */
+.prose ul:has(.task-list-item) {
+	list-style: none;
+	padding-left: 0.1em;
+}
+
+.prose .task-list-item input[type='checkbox'] {
+	margin-right: 8px;
+	accent-color: var(--accent);
+	vertical-align: 1px;
 }
 
 .prose p,
