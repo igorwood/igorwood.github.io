@@ -25,3 +25,6 @@ pnpm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# npm cache (AGENTS.md 要求缓存放工作目录)
+.npm-cache/
